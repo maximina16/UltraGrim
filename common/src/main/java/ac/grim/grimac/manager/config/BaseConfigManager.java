@@ -50,8 +50,8 @@ public class BaseConfigManager {
         this.config = config;
 
         int configuredMaxTransactionTime = config.getIntElse("max-transaction-time", 60);
-        if (configuredMaxTransactionTime > 180 || configuredMaxTransactionTime < 1) {
-            LogUtil.warn("Detected invalid max-transaction-time! This setting is clamped between 1 and 180 to prevent issues. Attempting to disable or set this too high can result in memory usage issues.");
+        if (configuredMaxTransactionTime > 600 || configuredMaxTransactionTime < 1) {
+            LogUtil.warn("Detected invalid max-transaction-time! This setting is clamped between 1 and 600 to prevent issues. Attempting to disable or set this too high can result in memory usage issues.");
         }
 
         ignoredClientPatterns.clear();
